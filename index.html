@@ -332,6 +332,39 @@
     <button type="button" class="slider-btn next-btn" onclick="moveSlide(1)" aria-label="التالي">&#10095;</button>
   </div>
 </section>
+    <style>
+  #gallery .custom-slider {
+    position: relative !important;
+    max-width: 1200px !important;
+    margin: 25px auto !important;
+    padding: 0 50px !important;
+    box-sizing: border-box !important;
+  }
+  #gallery .slider-viewport {
+    overflow: hidden !important;
+    width: 100% !important;
+  }
+  #gallery .slider-track {
+    display: flex !important;
+    flex-wrap: nowrap !important;
+    gap: 16px !important;
+    transition: transform 0.35s ease !important;
+  }
+  #gallery .slide-item {
+    flex: 0 0 calc((100% - 48px) / 4) !important;
+    width: calc((100% - 48px) / 4) !important;
+    min-width: 0 !important;
+    box-sizing: border-box !important;
+  }
+  #gallery .slide-item img,
+  #gallery .slide-item video {
+    display: block !important;
+    width: 100% !important;
+    height: 240px !important;
+    object-fit: cover !important;
+    border-radius: 14px !important;
+  }
+</style>
 <!-- لماذا نحن -->
 
 <section class="why-us">
