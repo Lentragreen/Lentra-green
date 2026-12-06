@@ -478,6 +478,26 @@ function getGalleryVisibleCount() {
   return 4;
 }
 
+function pauseAllGalleryVideos(track) {
+  const videos = track.querySelectorAll("video");
+  videos.forEach((video) => {
+    video.pause();
+  });
+}
+
+function applyGalleryTransform(track, slides, index) {
+  const targetSlide = slides[index] || slides[0];
+  const rawOffset = Math.abs(targetSlide.offsetLeft - slides[0].offsetLeft);
+
+  // في RTL التحريك لإظهار العناصر التالية يكون باتجاه اليمين (+offset) أو اليسار (-offset) حسب المتصفح
+  const isRtl =
+    track.closest('[dir="rtl"]') !== null ||
+    window.getComputedStyle(track).direction === "rtl";
+
+  const translateValue = isRtl ? rawOffset : -rawOffset;
+  track.style.transform = `translateX(${translateValue}px)`;
+}
+
 function moveSlide(direction) {
   const track = document.getElementById("sliderTrack");
   if (!track) return;
@@ -496,17 +516,18 @@ function moveSlide(direction) {
     galleryCurrentIndex = maxIndex;
   }
 
-  const slideWidth = slides[0].getBoundingClientRect().width;
-  const gap = visible === 1 ? 0 : 16;
-  const moveDistance = galleryCurrentIndex * (slideWidth + gap);
-
-  track.style.transform = `translateX(${moveDistance}px)`;
+  pauseAllGalleryVideos(track);
+  applyGalleryTransform(track, slides, galleryCurrentIndex);
 }
 
 window.addEventListener("resize", () => {
   galleryCurrentIndex = 0;
   const track = document.getElementById("sliderTrack");
-  if (track) {
-    track.style.transform = "translateX(0px)";
-  }
+  if (!track) return;
+
+  const slides = track.querySelectorAll(".slide-item");
+  if (!slides.length) return;
+
+  pauseAllGalleryVideos(track);
+  track.style.transform = "translateX(0px)";
 });
