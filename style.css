@@ -633,7 +633,7 @@ footer{
 .contact-info a:hover{
     color:#2E8B57;
 }
-   #gallery .custom-slider {
+#gallery .custom-slider {
   position: relative;
   max-width: 1200px;
   margin: 25px auto;
@@ -650,6 +650,7 @@ footer{
   display: flex;
   gap: 16px;
   transition: transform 0.35s ease;
+  will-change: transform;
 }
 
 #gallery .slide-item {
@@ -698,6 +699,10 @@ footer{
 }
 
 @media (max-width: 560px) {
+  #gallery .slider-track {
+    gap: 0;
+  }
+
   #gallery .slide-item {
     flex: 0 0 100%;
   }
